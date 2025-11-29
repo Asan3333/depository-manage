@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>layui</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link rel="stylesheet" href="/static/lib/layui-v2.6.3/css/layui.css" media="all">
+    <link rel="stylesheet" href="/static/css/public.css" media="all">
+</head>
+<body>
+<div class="layuimini-container">
+    <div class="layuimini-main">
+        <fieldset class="table-search-fieldset">
+            <legend>搜索信息</legend>
+            <div style="margin: 10px 10px 10px 10px">
+                <form class="layui-form layui-form-pane" action="">
+                    <div class="layui-form-item">
+                        <div class="layui-inline">
+                            <label class="layui-form-label">仓库</label>
+                            <div class="layui-input-inline">
+                                <select name="depositoryId" >
+                                    <option value="" selected>请选择仓库</option>
+                                    <option th:each="depository,iterStar:${depositories}" th:value="${depository?.getId()}" th:text="${depository?.getDname()}" >外芯仓库</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            <label class="layui-form-label">材料名称</label>
+                            <div class="layui-input-inline">
+                                <input type="text" name="mname" autocomplete="off" class="layui-input">
+                            </div>
+                        </div>
+
+                        <div class="layui-inline">
+                            <button type="submit" class="layui-btn layui-btn-primary" lay-submit
+                                    lay-filter="data-search-btn"><i class="layui-icon"></i> 搜 索
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </fieldset>
+
+        <script type="text/html" id="toolbarDemo">
+            <div class="layui-btn-container">
+                <button class="layui-btn layui-btn-normal layui-btn-sm" lay-event="add">新增物料</button>
+            </div>
+        </script>
+
+        <table class="layui-hide" id="currentTableId" lay-filter="currentTableFilter"></table>
+
+        <script type="text/html" id="currentTableBar">
+            <a class="layui-btn layui-btn-normal layui-btn-xs" lay-event="edit">编辑</a>
+        </script>
+
+        <!-- 新增/编辑物料表单模板（layer 内容） -->
+        <div id="materialFormTemplate" style="display:none; padding: 16px;">
+            <form class="layui-form" lay-filter="material-form-filter" style="padding-right: 16px;">
+                <input type="hidden" name="id"/>
+                <div class="layui-form-item">
+                    <label class="layui-form-label">仓库</label>
+                    <div class="layui-input-block">
+                        <select name="depositoryId" required lay-verify="required">
+                            <option value="">请选择仓库</option>
+                            <option th:each="depository,iterStar:${depositories}" th:value="${depository?.getId()}" th:text="${depository?.getDname()}"></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label">材料名称</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="mname" required lay-verify="required" placeholder="请输入材料名称" autocomplete="off" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label">材料类型</label>
+                    <div class="layui-input-block">
+                        <select name="typeId">
+                            <option value="">选择材料分类（可选）</option>
+                            <option th:each="t:${#httpServletRequest.getAttribute('depositories') == null ? {} : null}"></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label">数量</label>
+                    <div class="layui-input-block">
+                        <input type="number" step="0.01" name="quantity" placeholder="可选，默认不修改/不设置" autocomplete="off" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label">总金额</label>
+                    <div class="layui-input-block">
+                        <input type="number" step="0.01" name="price" placeholder="可选，默认不修改/不设置" autocomplete="off" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button class="layui-btn" lay-submit lay-filter="material-submit">提交</button>
+                        <button type="button" class="layui-btn layui-btn-primary" id="material-cancel">取消</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+<script src="/static/lib/layui-v2.6.3/layui.js" charset="utf-8"></script>
+<script>
+    layui.use(['form', 'table', 'layer'], function () {
+        var $ = layui.jquery,
+            form = layui.form,
+            table = layui.table,
+            layer = layui.layer;
+
+        // 渲染表格
+        table.render({
+            elem: "#currentTableId",
+            url: '/material',
+            parseData: function (res) { //res 即为原始返回的数据
+                    // 为下拉类型选择准备数据
+                    window.__materialTypes__ = window.__materialTypes__ || null;
+                    if (!window.__materialTypes__) {
+                        // 异步拉取一次类型列表缓存
+                        layui.$.get('/materialType', function(r){ window.__materialTypes__ = (r && r.data) || []; });
+                    }
+                return {
+                    "status": res.status, //解析接口状态
+                    "message": res.statusInfo.message, //解析提示文本
+                    "count": res.count, //解析数据长度
+                    "data": res.data //解析数据列表
+                };
+            },
+            request: {
+                pageName: 'page', //页码的参数名称，默认：page
+                limitName: 'size' //每页数据量的参数名，默认：limit
+            },
+            response: {
+                statusName: 'status' //规定数据状态的字段名称，默认：code
+                ,statusCode: 200 //规定成功的状态码，默认：0
+                ,msgName: 'message' //规定状态信息的字段名称，默认：msg
+                ,countName: 'count' //规定数据总数的字段名称，默认：count
+                ,dataName: 'data' //规定数据列表的字段名称，默认：data
+            },
+            toolbar: '#toolbarDemo',
+            defaultToolbar: ['filter', 'exports', 'print'],
+            cols: [ [
+                {type: "checkbox", width: 50},
+                {field: 'id', width: '12%', title: '材料编号'},
+                {field: 'mname', width: '16%', title: '材料名称'},
+                {field: 'typeName', width: '16%', title: '材料类型'},
+                {field: 'depositoryName', width: '16%', title: '仓库名称', sort: true},
+                {field: 'quantity', width: '12%', title: '数量', sort: true},
+                {field: 'price', title: '金额', width: '12%', sort: true},
+                {title: '操作', width: '16%', toolbar: '#currentTableBar', align: "center"}
+            ]],
+            limits: [10, 15, 20, 25, 50],
+            limit: 10,
+            page: true,
+            skin: 'line'
+        });
+
+        // 搜索
+        form.on('submit(data-search-btn)', function (data) {
+            var req={};
+            data=data.field;
+            if (data.mname!==''){
+                req.mname=data.mname;
+            }
+            if (data.depositoryId!==''){
+                req.depositoryId=data.depositoryId;
+            }
+
+            table.reload('currentTableId', {
+                url: '/material',
+                page: { curr: 1 },
+                where: req
+            }, 'data');
+            return false;
+        });
+
+        // 工具栏
+        table.on('toolbar(currentTableFilter)', function (obj) {
+            if (obj.event === 'add') {
+                openMaterialForm('add');
+            }
+        });
+
+        // 行操作
+        table.on('tool(currentTableFilter)', function (obj) {
+            var data = obj.data;
+            if (obj.event === 'edit') {
+                openMaterialForm('edit', data);
+                    // 编辑弹窗打开后，尝试填充类型下拉
+                    setTimeout(function(){
+                        try{
+                            var $select = layui.$("select[name='typeId']");
+                            $select.find('option:not(:first)').remove();
+                            (window.__materialTypes__||[]).forEach(function(it){
+                                var opt = $('<option/>').val(it.id).text(it.tname);
+                                if (data.typeId && String(data.typeId)===String(it.id)) opt.attr('selected','selected');
+                                $select.append(opt);
+                            });
+                            form.render('select');
+                        }catch(e){}
+                    },50);
+            }
+        });
+
+        // 打开表单
+        function openMaterialForm(mode, row){
+            var index = layer.open({
+                title: mode === 'add' ? '新增物料' : '编辑物料',
+                type: 1,
+                area: ['520px','420px'],
+                shade: 0.2,
+                maxmin: false,
+                content: $('#materialFormTemplate').html()
+            });
+
+            // 由于 content 是复制出的 DOM，需要重新渲染表单
+            setTimeout(function(){
+                // 绑定取消
+                $('#material-cancel').on('click', function(){ layer.close(index); });
+
+                if (mode === 'edit' && row){
+                    form.val('material-form-filter', {
+                        id: row.id,
+                        depositoryId: row.depositoryId,
+                        mname: row.mname,
+                        typeId: row.typeId,
+                        quantity: row.quantity,
+                        price: row.price
+                    });
+                } else {
+                    form.val('material-form-filter', { id: '' });
+                }
+                form.render();
+
+                // 提交
+                form.on('submit(material-submit)', function (d) {
+                    var payload = d.field || {};
+                    // 将空字符串转为 undefined 以避免覆盖
+                    if (payload.quantity === '') delete payload.quantity;
+                    if (payload.price === '') delete payload.price;
+                    if (payload.typeId === '') delete payload.typeId;
+
+                    var isEdit = !!payload.id;
+                    $.ajax({
+                        url: '/material',
+                        type: isEdit ? 'PUT' : 'POST',
+                        dataType:'json',
+                        contentType: "application/json;charset=utf-8",
+                        data: JSON.stringify(payload),
+                        beforeSend:function () {
+                            this.layerIndex = layer.load(0, { shade: [0.5, '#393D49'] });
+                        },
+                        success:function(res){
+                            layer.close(this.layerIndex);
+                            if(res.status >= 300){
+                                layer.msg(res.statusInfo && (res.statusInfo.message || res.statusInfo.info) || '操作失败');
+                                return;
+                            }
+                            layer.msg('操作成功', {icon: 6, time: 800});
+                            layer.close(index);
+                            table.reload('currentTableId');
+                        },
+                        error: function(xhr){
+                            layer.close(this.layerIndex);
+                            try {
+                                var r = JSON.parse(xhr.responseText || '{}');
+                                var msg = (r.statusInfo && (r.statusInfo.message || r.statusInfo.info)) || '请求失败';
+                                layer.msg(msg);
+                            } catch(e){
+                                layer.msg('请求失败');
+                            }
+                        }
+                    });
+                    return false;
+                });
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

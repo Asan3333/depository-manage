@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Zdfmj</title>
+    <meta name="keywords" content="layuimini,layui,layui模板,layui后台,后台模板,admin,admin模板,layui mini">
+    <meta name="description" content="layuimini基于layui的轻量级前端后台管理框架，最简洁、易用的后台框架模板，面向所有层次的前后端程序,只需提供一个接口就直接初始化整个框架，无需复杂操作。">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta http-equiv="Access-Control-Allow-Origin" content="*">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/lib/layui-v2.6.3/css/layui.css" media="all">
+    <link rel="stylesheet" href="/static/css/layuimini.css?v=2.0.4.2" media="all">
+    <link rel="stylesheet" href="/static/css/modern-loader.css" media="all">
+    <link rel="stylesheet" href="/static/css/business-theme.css" media="all">
+    <link rel="stylesheet" href="/static/css/themes/default.css" media="all">
+    <link rel="stylesheet" href="/static/lib/font-awesome-4.7.0/css/font-awesome.min.css" media="all">
+    <link rel="stylesheet" href="/static/css/custom-nav.css?v=1.0.0" media="all">
+    <!--[if lt IE 9]>
+    <script src="https://cdn.staticfile.org/html5shiv/r29/html5.min.js"></script>
+    <script src="https://cdn.staticfile.org/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <style id="layuimini-bg-color">
+    </style>
+    <style>
+    /* 现代化加载器内嵌样式 */
+    .layuimini-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #e6fffb 0%, #ccfbf1 100%);
+        z-index: 999999;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .layuimini-loader::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+            radial-gradient(3px 3px at 20px 30px, rgba(6,182,212,0.35), transparent),
+            radial-gradient(2px 2px at 40px 70px, rgba(6,182,212,0.25), transparent),
+            radial-gradient(2px 2px at 90px 40px, rgba(6,182,212,0.4), transparent),
+            radial-gradient(1px 1px at 130px 80px, rgba(6,182,212,0.3), transparent);
+        background-repeat: repeat;
+        background-size: 250px 150px;
+        animation: particleFloat 25s linear infinite;
+        opacity: 0.6;
+    }
+
+    .layuimini-loader-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        position: relative;
+    }
+
+    .loading-text {
+        color: #0f172a; /* 深色文字 */
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: 4px;
+        margin-bottom: 40px;
+        text-align: center;
+        opacity: 0;
+        animation: textFadeIn 1.2s ease-out 0.2s forwards;
+        text-shadow: 0 1px 0 rgba(255,255,255,0.6), 0 0 16px rgba(6,182,212,0.25);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .loading-text::after {
+        content: '';
+        animation: typingDots 2s linear infinite;
+    }
+
+    .loader-container {
+        position: relative;
+        width: 150px;
+        height: 150px;
+        margin-bottom: 40px;
+        perspective: 1000px;
+    }
+
+    .loader-ring {
+        position: absolute;
+        border: 4px solid transparent;
+        border-radius: 50%;
+        animation: ring3DRotate 2s linear infinite;
+    }
+
+    .loader-ring:nth-child(1) {
+        width: 150px;
+        height: 150px;
+        border-top: 4px solid rgba(6, 182, 212, 0.95);
+        border-right: 4px solid rgba(6, 182, 212, 0.35);
+        animation-duration: 1.8s;
+        box-shadow: 0 0 24px rgba(6, 182, 212, 0.25);
+    }
+
+    .loader-ring:nth-child(2) {
+        width: 120px;
+        height: 120px;
+        top: 15px;
+        left: 15px;
+        border-top: 4px solid rgba(14, 165, 233, 0.85);
+        border-left: 4px solid rgba(14, 165, 233, 0.35);
+        animation-duration: 2.2s;
+        animation-direction: reverse;
+        box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+    }
+
+    .loader-ring:nth-child(3) {
+        width: 90px;
+        height: 90px;
+        top: 30px;
+        left: 30px;
+        border-top: 4px solid rgba(20, 184, 166, 0.8);
+        border-bottom: 4px solid rgba(20, 184, 166, 0.3);
+        animation-duration: 1.2s;
+        box-shadow: 0 0 15px rgba(20, 184, 166, 0.2);
+    }
+
+    .loader-center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 20px;
+        height: 20px;
+        background: radial-gradient(circle, rgba(6,182,212,1) 0%, rgba(6,182,212,0.4) 100%);
+        border-radius: 50%;
+        animation: centerPulse 2s ease-in-out infinite alternate;
+        box-shadow: 0 0 30px rgba(6, 182, 212, 0.5);
+    }
+
+    .loading-progress {
+        width: 250px;
+        height: 4px;
+        background: rgba(15, 23, 42, 0.15);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 20px;
+        position: relative;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .loading-progress-bar {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, 
+            rgba(6,182,212,0.35) 0%, 
+            rgba(6,182,212,0.95) 50%, 
+            rgba(6,182,212,0.35) 100%);
+        border-radius: 4px;
+        position: relative;
+        transition: width 0.3s ease;
+        box-shadow: 0 0 10px rgba(6, 182, 212, 0.45);
+    }
+
+    @keyframes ring3DRotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    @keyframes centerPulse {
+        0% { 
+            transform: translate(-50%, -50%) scale(1);
+            box-shadow: 0 0 20px rgba(255,255,255,0.8);
+        }
+        100% { 
+            transform: translate(-50%, -50%) scale(1.4);
+            box-shadow: 0 0 40px rgba(255,255,255,0.4);
+        }
+    }
+
+    @keyframes textFadeIn {
+        0% {
+            opacity: 0;
+            transform: translateY(30px);
+            filter: blur(5px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+    }
+
+    @keyframes typingDots {
+        0%, 20% { content: ''; }
+        40% { content: '.'; }
+        60% { content: '..'; }
+        80%, 100% { content: '...'; }
+    }
+
+    @keyframes particleFloat {
+        0% { transform: translateX(-250px) translateY(-20px); }
+        100% { transform: translateX(calc(100vw + 250px)) translateY(20px); }
+    }
+
+    /* 加载器消失动画 */
+    .layuimini-loader.fade-out {
+        opacity: 0;
+        transform: scale(1.1);
+        transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .layuimini-loader.fade-out .loading-text,
+    .layuimini-loader.fade-out .loading-progress {
+        opacity: 0;
+        transform: translateY(-20px);
+        transition: all 0.5s ease;
+    }
+
+    .layuimini-loader.fade-out .loader-container {
+        opacity: 0;
+        transform: scale(0.8);
+        transition: all 0.6s ease 0.2s;
+    }
+
+    /* ===== 标签页文字强化显示 ===== */
+    .layuimini-tab .layui-tab-title li span {
+        text-rendering: optimizeLegibility !important;
+        -webkit-font-smoothing: antialiased !important;
+        -moz-osx-font-smoothing: grayscale !important;
+        font-feature-settings: 'liga' 1 !important;
+    }
+
+    /* 确保标签页文字始终可见 */
+    .layuimini-tab .layui-tab-title li {
+        text-shadow: none !important;
+        -webkit-text-stroke: 0.3px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    .layuimini-tab .layui-tab-title li.layui-this {
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+        -webkit-text-stroke: 0.3px rgba(255, 255, 255, 0.1) !important;
+    }
+
+    /* 高对比度文字显示 */
+    .layuimini-tab .layui-tab-title li span {
+        text-shadow: 0 0 1px rgba(255, 255, 255, 0.8) !important;
+        filter: contrast(1.2) !important;
+    }
+
+    .layuimini-tab .layui-tab-title li.layui-this span {
+        text-shadow: 0 0 1px rgba(0, 0, 0, 0.3) !important;
+        filter: contrast(1.1) !important;
+    }
+
+    /* ===== 左侧菜单文字强化 ===== */
+    .layuimini-menu-left .layui-nav-item a {
+        letter-spacing: 0.5px !important;
+        word-spacing: 1px !important;
+    }
+
+    .layuimini-menu-left .layui-nav-child a {
+        letter-spacing: 0.3px !important;
+    }
+
+    /* 菜单项文字清晰度优化 */
+    .layuimini-menu-left * {
+        text-rendering: optimizeLegibility !important;
+        -webkit-font-smoothing: antialiased !important;
+        -moz-osx-font-smoothing: grayscale !important;
+    }
+
+    /* 确保菜单文字在所有状态下都清晰可见 */
+    .layuimini-menu-left .layui-nav-item a span {
+        font-weight: 600 !important;
+        color: inherit !important;
+    }
+
+    .layuimini-menu-left .layui-nav-child a span {
+        font-weight: 500 !important;
+        color: inherit !important;
+    }
+    </style>
+</head>
+<body class="layui-layout-body layuimini-all">
+<div class="layui-layout layui-layout-admin">
+
+    <div class="layui-header header">
+        <div class="layui-logo layuimini-logo">
+            <i class="fa fa-cubes" style="margin-right: 8px; font-size: 24px;"></i>
+            <span style="font-size: 18px; font-weight: 600; letter-spacing: 1px;">仓库管理系统</span>
+        </div>
+
+        <div class="layuimini-header-content">
+            <a>
+                <div class="layuimini-tool"><i title="展开" class="fa fa-outdent" data-side-fold="1"></i></div>
+            </a>
+
+            <!--电脑端头部菜单-->
+            <ul class="layui-nav layui-layout-left layuimini-header-menu layuimini-menu-header-pc layuimini-pc-show">
+            </ul>
+
+            <!--手机端头部菜单-->
+            <ul class="layui-nav layui-layout-left layuimini-header-menu layuimini-mobile-show">
+                <li class="layui-nav-item">
+                    <a href="javascript:;"><i class="fa fa-list-ul"></i> 选择模块</a>
+                    <dl class="layui-nav-child layuimini-menu-header-mobile">
+                    </dl>
+                </li>
+            </ul>
+
+            <ul class="layui-nav layui-layout-right">
+
+                <li class="layui-nav-item" lay-unselect>
+                    <a href="javascript:;" data-refresh="刷新"><i class="fa fa-refresh"></i></a>
+                </li>
+                <li class="layui-nav-item" lay-unselect>
+                    <a href="javascript:;" data-clear="清理" class="layuimini-clear"><i class="fa fa-trash-o"></i></a>
+                </li>
+                <li class="layui-nav-item mobile layui-hide-xs" lay-unselect>
+                    <a href="javascript:;" data-check-screen="full"><i class="fa fa-arrows-alt"></i></a>
+                </li>
+                <li class="layui-nav-item layuimini-setting">
+                    <!-- 根据用户权限显示不同的用户名和菜单 -->
+                    <a href="javascript:;" th:if="${currentUser != null}" th:text="${currentUser.uname}">用户名</a>
+                    <a href="javascript:;" th:if="${currentUser == null}">游客</a>
+
+                    <dl class="layui-nav-child">
+                        <!-- 登录用户显示的菜单 -->
+                        <div th:if="${currentUser != null}">
+                            <dd>
+                                <a href="javascript:;" layuimini-content-href="/account_look" data-title="基本资料" data-icon="fa fa-gears">基本资料<span class="layui-badge-dot"></span></a>
+                            </dd>
+                            <dd th:if="${userAuthority != '游客'}">
+                                <a href="javascript:;" layuimini-content-href="/user_password" data-title="修改密码" data-icon="fa fa-gears">修改密码</a>
+                            </dd>
+                            <dd>
+                                <hr>
+                            </dd>
+                            <dd>
+                                <a href="javascript:;" class="login-out">退出登录</a>
+                            </dd>
+                        </div>
+
+                        <!-- 游客显示的菜单 -->
+                        <div th:if="${currentUser == null}">
+                            <dd>
+                                <a href="javascript:;" layuimini-content-href="/account_look" data-title="游客中心" data-icon="fa fa-user">游客中心</a>
+                            </dd>
+                            <dd>
+                                <hr>
+                            </dd>
+                            <dd>
+                                <a href="/login">立即登录</a>
+                            </dd>
+                            <dd>
+                                <a href="/register">注册账号</a>
+                            </dd>
+                        </div>
+                    </dl>
+                </li>
+                <li class="layui-nav-item layuimini-select-bgcolor" lay-unselect>
+                    <a href="javascript:;" data-bgcolor="配色方案"><i class="fa fa-ellipsis-v"></i></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!--无限极左侧菜单-->
+    <div class="layui-side layui-bg-black layuimini-menu-left">
+    </div>
+
+    <!--现代化初始化加载层-->
+    <div id="modern-loader" style="position: fixed !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 100vh !important; background: linear-gradient(135deg, #e6fffb 0%, #ccfbf1 100%) !important; z-index: 9999999 !important; display: flex !important; align-items: center !important; justify-content: center !important; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;">
+        <!-- 粒子背景 -->
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(3px 3px at 20px 30px, rgba(6,182,212,0.35), transparent), radial-gradient(2px 2px at 40px 70px, rgba(6,182,212,0.25), transparent), radial-gradient(2px 2px at 90px 40px, rgba(6,182,212,0.4), transparent); background-repeat: repeat; background-size: 250px 150px; animation: particleFloat 25s linear infinite; opacity: 0.6;"></div>
+        
+        <!-- 主内容 -->
+        <div style="display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; z-index: 10 !important; position: relative !important;">
+            
+            <!-- 加载文字 -->
+            <div id="loading-text" style="color: #0f172a !important; font-size: 32px !important; font-weight: 700 !important; letter-spacing: 5px !important; margin-bottom: 50px !important; text-align: center !important; text-shadow: 0 1px 0 rgba(255,255,255,0.7), 0 0 18px rgba(6,182,212,0.25) !important; opacity: 0 !important; animation: textFadeIn 1.2s ease-out 0.2s forwards !important;">
+                正在加载仓库管理系统<span id="dots">...</span>
+            </div>
+            
+            <!-- 加载器容器 -->
+            <div style="position: relative !important; width: 180px !important; height: 180px !important; margin-bottom: 50px !important;">
+                <!-- 外圈 -->
+                <div style="position: absolute !important; width: 180px !important; height: 180px !important; border: 5px solid transparent !important; border-top: 5px solid rgba(6, 182, 212, 0.95) !important; border-right: 5px solid rgba(6, 182, 212, 0.35) !important; border-radius: 50% !important; animation: ring3DRotate 2s linear infinite !important; box-shadow: 0 0 32px rgba(6, 182, 212, 0.3) !important;"></div>
+                
+                <!-- 中圈 -->
+                <div style="position: absolute !important; width: 140px !important; height: 140px !important; top: 20px !important; left: 20px !important; border: 4px solid transparent !important; border-top: 4px solid rgba(14, 165, 233, 0.85) !important; border-left: 4px solid rgba(14, 165, 233, 0.35) !important; border-radius: 50% !important; animation: ring3DRotate 2.5s linear infinite reverse !important; box-shadow: 0 0 22px rgba(14, 165, 233, 0.25) !important;"></div>
+                
+                <!-- 内圈 -->
+                <div style="position: absolute !important; width: 100px !important; height: 100px !important; top: 40px !important; left: 40px !important; border: 3px solid transparent !important; border-top: 3px solid rgba(20, 184, 166, 0.8) !important; border-bottom: 3px solid rgba(20, 184, 166, 0.3) !important; border-radius: 50% !important; animation: ring3DRotate 1.5s linear infinite !important; box-shadow: 0 0 18px rgba(20, 184, 166, 0.25) !important;"></div>
+                
+                <!-- 中心发光点 -->
+                <div style="position: absolute !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: 30px !important; height: 30px !important; background: radial-gradient(circle, rgba(6,182,212,1) 0%, rgba(6,182,212,0.4) 100%) !important; border-radius: 50% !important; animation: centerPulse 2s ease-in-out infinite alternate !important; box-shadow: 0 0 34px rgba(6, 182, 212, 0.8) !important;"></div>
+            </div>
+            
+            <!-- 进度条 -->
+            <div style="width: 300px !important; height: 6px !important; background: rgba(15, 23, 42, 0.15) !important; border-radius: 6px !important; overflow: hidden !important; margin-top: 20px !important; position: relative !important; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2) !important;">
+                <div id="progress-bar" style="width: 0% !important; height: 100% !important; background: linear-gradient(90deg, rgba(6,182,212,0.35) 0%, rgba(6,182,212,0.95) 50%, rgba(6,182,212,0.35) 100%) !important; border-radius: 6px !important; transition: width 0.5s ease !important; box-shadow: 0 0 15px rgba(6, 182, 212, 0.5) !important;"></div>
+            </div>
+            
+            <!-- 加载提示 -->
+            <div id="loading-tip" style="color: #0f172a !important; font-size: 16px !important; margin-top: 30px !important; text-align: center !important; letter-spacing: 2px !important; font-weight: 600 !important;">
+                系统正在初始化，请稍候...
+            </div>
+        </div>
+    </div>
+
+    <!--手机端遮罩层-->
+    <div class="layuimini-make"></div>
+
+    <!-- 移动导航 -->
+    <div class="layuimini-site-mobile"><i class="layui-icon"></i></div>
+
+    <div class="layui-body">
+
+        <div class="layuimini-tab layui-tab-rollTool layui-tab" lay-filter="layuiminiTab" lay-allowclose="true">
+            <ul class="layui-tab-title">
+                <li class="layui-this" id="layuiminiHomeTabId" lay-id="/welcome" lay-allowclose="false" style="cursor: pointer;"><i class="fa fa-home"></i> <span>首页</span></li>
+            </ul>
+            <div class="layui-tab-control">
+                <li class="layuimini-tab-roll-left layui-icon layui-icon-left"></li>
+                <li class="layuimini-tab-roll-right layui-icon layui-icon-right"></li>
+                <li class="layui-tab-tool layui-icon layui-icon-down">
+                    <ul class="layui-nav close-box">
+                        <li class="layui-nav-item">
+                            <a href="javascript:;"><span class="layui-nav-more"></span></a>
+                            <dl class="layui-nav-child">
+                                <dd><a href="javascript:;" layuimini-tab-close="current">关 闭 当 前</a></dd>
+                                <dd><a href="javascript:;" layuimini-tab-close="other">关 闭 其 他</a></dd>
+                                <dd><a href="javascript:;" layuimini-tab-close="all">关 闭 全 部</a></dd>
+                            </dl>
+                        </li>
+                    </ul>
+                </li>
+            </div>
+            <div class="layui-tab-content">
+                <div id="layuiminiHomeTabIframe" class="layui-tab-item layui-show"></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<script src="/static/lib/layui-v2.6.3/layui.js" charset="utf-8"></script>
+<script src="/static/js/lay-config.js?v=2.0.0" charset="utf-8"></script>
+    <script>
+    // 现代化加载器JavaScript增强
+    document.addEventListener('DOMContentLoaded', function() {
+        var loadingTexts = [
+            '正在加载仓库管理系统',
+            '正在初始化数据库连接',
+            '正在加载用户权限信息',
+            '正在同步仓库数据',
+            '正在准备用户界面',
+            '系统即将准备就绪'
+        ];
+        
+        var loadingTips = [
+            '系统正在初始化，请稍候...',
+            '正在建立数据库连接...',
+            '正在验证用户权限...',
+            '正在加载业务模块...',
+            '正在优化界面组件...',
+            '系统即将启动完成...'
+        ];
+        
+        var currentTextIndex = 0;
+        var loadingTextElement = document.getElementById('loading-text');
+        var loadingTipElement = document.getElementById('loading-tip');
+        
+        // 文字切换函数
+        function updateLoadingText() {
+            if (loadingTextElement && loadingTipElement) {
+                loadingTextElement.style.opacity = '0.3';
+                loadingTipElement.style.opacity = '0.3';
+                
+                setTimeout(function() {
+                    currentTextIndex = (currentTextIndex + 1) % loadingTexts.length;
+                    loadingTextElement.innerHTML = loadingTexts[currentTextIndex] + '<span id="dots">...</span>';
+                    loadingTipElement.textContent = loadingTips[currentTextIndex];
+                    
+                    loadingTextElement.style.opacity = '1';
+                    loadingTipElement.style.opacity = '0.8';
+                }, 300);
+            }
+        }
+        
+        // 每1.5秒切换一次文字
+        var textInterval = setInterval(updateLoadingText, 1500);
+        
+        // 点点点动画
+        function dotsAnimation() {
+            var dots = document.getElementById('dots');
+            if (dots) {
+                var dotCount = 0;
+                setInterval(function() {
+                    dotCount = (dotCount + 1) % 4;
+                    dots.textContent = '.'.repeat(dotCount);
+                }, 500);
+            }
+        }
+        
+        // 模拟进度条加载
+        function simulateProgress() {
+            var progressBar = document.getElementById('progress-bar');
+            if (progressBar) {
+                var progress = 0;
+                var progressInterval = setInterval(function() {
+                    progress += Math.random() * 15 + 10; // 每次增加10-25%
+                    if (progress > 95) {
+                        progress = 100;
+                        clearInterval(progressInterval);
+                    }
+                    progressBar.style.width = progress + '%';
+                }, 200); // 每200ms更新一次，更快完成
+            }
+        }
+        
+        // 启动所有动画
+        setTimeout(dotsAnimation, 500);
+        setTimeout(simulateProgress, 1000);
+        
+        // 全局变量存储定时器，供后续清理使用
+        window.loaderTextInterval = textInterval;
+        
+        // 添加测试功能：2秒后自动隐藏加载器（仅用于演示）
+        setTimeout(function() {
+            var loader = document.getElementById('modern-loader');
+            if (loader) {
+                loader.style.opacity = '0';
+                loader.style.transform = 'scale(1.05)';
+                loader.style.transition = 'all 1.2s ease-out';
+                setTimeout(function() {
+                    loader.style.display = 'none';
+                }, 1300);
+            }
+        }, 2000);
+    });
+    </script>
+<script>
+    layui.use(['jquery', 'layer', 'miniAdmin','miniTongji'], function () {
+        var $ = layui.jquery,
+            layer = layui.layer,
+            miniAdmin = layui.miniAdmin,
+            miniTongji = layui.miniTongji;
+
+        var options = {
+            iniUrl: "/static/api/init.json?v=" + new Date().getTime(),    // 初始化接口，添加时间戳防止缓存
+            clearUrl: "/static/api/clear.json", // 缓存清理接口
+            urlHashLocation: false,     // 关闭hash定位
+            bgColorDefault: false,      // 主题默认配置
+            multiModule: false,         // 是否开启多模块
+            menuChildOpen: false,       // 是否默认展开菜单 - 改为false让菜单默认收起
+            loadingTime: 0,             // 初始化加载时间
+            pageAnim: true,             // iframe窗口动画
+            maxTabNum: 20,              // 最大的tab打开数量
+        };
+        miniAdmin.render(options);
+
+        // 百度统计代码，只统计指定域名
+        miniTongji.render({
+            specific: true,
+            domains: [
+                '99php.cn',
+                'layuimini.99php.cn',
+                'layuimini-onepage.99php.cn',
+            ],
+        });
+
+        $('.login-out').on("click", function () {
+            layer.msg('退出登录成功', function () {
+                window.location = '/login';
+            });
+        });
+    });
+</script>
+</body>
+</html>

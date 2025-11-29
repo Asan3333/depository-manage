@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>首页三</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link rel="stylesheet" href="/static/lib/layui-v2.6.3/css/layui.css" media="all">
+    <link rel="stylesheet" href="/static/lib/font-awesome-4.7.0/css/font-awesome.min.css" media="all">
+    <link rel="stylesheet" href="/static/css/public.css" media="all">
+    <style>
+        .top-panel {
+            border: 1px solid #eceff9;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .top-panel > .layui-card-body{ height: 60px; }
+        .top-panel-number{ line-height:60px; font-size: 30px; border-right:1px solid #eceff9; }
+        .top-panel-tips{ line-height:30px; font-size: 12px }
+        .toolbar-row{ margin: 10px 0; }
+    </style>
+</head>
+<body>
+<!--<div class="layuimini-container">-->
+<div class="layuimini-main">
+
+    <div class="toolbar-row">
+        <form class="layui-form layui-form-pane" id="filterForm" action="">
+            <div class="layui-form-item">
+                <div class="layui-inline">
+                    <label class="layui-form-label">仓库</label>
+                    <div class="layui-input-inline">
+                        <select name="depositoryId">
+                            <option value="">全部</option>
+                            <option th:each="depository:${depositories}" th:value="${depository?.getId()}" th:text="${depository?.getDname()}"></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="layui-inline">
+                    <label class="layui-form-label">类型</label>
+                    <div class="layui-input-inline">
+                        <input type="text" name="typeId" placeholder="可选：类型ID" autocomplete="off" class="layui-input" />
+                    </div>
+                </div>
+                <div class="layui-inline">
+                    <button class="layui-btn" lay-submit lay-filter="filter-submit">筛选</button>
+                    <button class="layui-btn layui-btn-primary" type="button" id="btnExport">导出图表</button>
+                    <button class="layui-btn layui-btn-normal" type="button" id="btnRefresh">刷新</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="layui-row layui-col-space15">
+        <div class="layui-col-xs12 layui-col-md3">
+
+            <div class="layui-card top-panel">
+                <div class="layui-card-header">库存材料数量</div>
+                <div class="layui-card-body">
+                    <div class="layui-row layui-col-space5">
+                        <div class="layui-col-xs7 layui-col-md7 top-panel-number">9,054,056</div>
+                        <div class="layui-col-xs5 layui-col-md5 top-panel-tips">
+                            比昨天 <a style="color: #1aa094">▲0.12</a><br>
+                            比七日 <a style="color: #bd3004">▼0.06</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="layui-col-xs12 layui-col-md3">
+
+            <div class="layui-card top-panel">
+                <div class="layui-card-header">库存材料金额</div>
+                <div class="layui-card-body">
+                    <div class="layui-row layui-col-space5">
+                        <div class="layui-col-xs7 layui-col-md7 top-panel-number">9,054,056</div>
+                        <div class="layui-col-xs5 layui-col-md5 top-panel-tips">
+                            比昨天 <a style="color: #1aa094">▲0.12</a><br>
+                            比七日 <a style="color: #bd3004">▼0.06</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="layui-col-xs12 layui-col-md3">
+
+            <div class="layui-card top-panel">
+                <div class="layui-card-header">库存材料数量</div>
+                <div class="layui-card-body">
+                    <div class="layui-row layui-col-space5">
+                        <div class="layui-col-xs7 layui-col-md7 top-panel-number">9,054,056</div>
+                        <div class="layui-col-xs5 layui-col-md5 top-panel-tips">
+                            比昨天 <a style="color: #1aa094">▲0.12</a><br>
+                            比七日 <a style="color: #bd3004">▼0.06</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="layui-col-xs12 layui-col-md3">
+
+            <div class="layui-card top-panel">
+                <div class="layui-card-header">库存材料金额</div>
+                <div class="layui-card-body">
+                    <div class="layui-row layui-col-space5">
+                        <div class="layui-col-xs7 layui-col-md7 top-panel-number">9,054,056</div>
+                        <div class="layui-col-xs5 layui-col-md5 top-panel-tips">
+                            比昨天 <a style="color: #1aa094">▲0.12</a><br>
+                            比七日 <a style="color: #bd3004">▼0.06</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="layui-row layui-col-space15">
+        <div class="layui-col-xs12 layui-col-md9">
+            <div id="echarts-records" style="background-color:#ffffff;min-height:400px;padding: 10px"></div>
+        </div>
+        <div class="layui-col-xs12 layui-col-md3">
+            <div id="echarts-pies" style="background-color:#ffffff;min-height:400px;padding: 10px"></div>
+        </div>
+    </div>
+
+
+    <div class="layui-row layui-col-space15">
+        <div class="layui-col-xs12 layui-col-md6">
+            <div id="echarts-dataset" style="background-color:#ffffff;min-height:300px;padding: 10px"></div>
+        </div>
+        <div class="layui-col-xs12 layui-col-md6">
+            <div id="echarts-map" style="background-color:#ffffff;min-height:300px;padding: 10px"></div>
+        </div>
+    </div>
+
+
+</div>
+<!--</div>-->
+<script src="/static/lib/layui-v2.6.3/layui.js" charset="utf-8"></script>
+<script src="/static/js/lay-config.js?v=1.0.4" charset="utf-8"></script>
+<script>
+    layui.use(['layer', 'echarts','form'], function () {
+        var $ = layui.jquery,
+            layer = layui.layer,
+            echarts = layui.echarts,
+            form = layui.form;
+
+        // 渲染表单（确保下拉与事件可用）
+        form.render();
+
+        var currentQuery = {};
+
+        function buildQuery(){
+            var q = $.extend({}, currentQuery);
+            var arr = [];
+            for (var k in q){ if(q[k]!=='' && q[k]!=null) arr.push(encodeURIComponent(k)+'='+encodeURIComponent(q[k])); }
+            arr.push('t='+(new Date().getTime()));
+            return arr.join('&');
+        }
+
+        function downloadChart(chartInstance, fileName){
+            var url = chartInstance.getDataURL({type:'png', pixelRatio:2, backgroundColor:'#fff'});
+            var a = document.createElement('a');
+            a.href = url; a.download = fileName || 'chart.png';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        }
+
+        var echartsRecords = echarts.init(document.getElementById('echarts-records'), 'walden');
+        var echartsPies = echarts.init(document.getElementById('echarts-pies'), 'walden');
+
+        // echarts 窗口缩放自适应
+        window.onresize = function () { echartsRecords.resize(); echartsPies.resize(); };
+
+        // 动态加载库存统计数据并更新图表/卡片
+        function formatNumber(n){ return Number(n || 0).toLocaleString(); }
+        function loadInventoryStats(){
+            $.ajax({
+                url: '/api/chart/inventory-stats?'+buildQuery(),
+                type: 'GET', dataType: 'json', cache: false,
+                success: function(res){
+                    if(res && res.status === 200 && res.data){
+                        var d = res.data;
+                        var $nums = $('.top-panel-number');
+                        if($nums && $nums.length >= 4){
+                            $nums.eq(0).text(formatNumber(d.totalQuantity));
+                            $nums.eq(1).text(formatNumber(d.totalValue));
+                            $nums.eq(2).text(formatNumber(d.materialCount));
+                            $nums.eq(3).text(formatNumber(d.categoryCount));
+                        }
+                        var names = (d.categoryStats || []).map(function(x){ return x.name; });
+                        var quantities = (d.categoryStats || []).map(function(x){ return x.quantity || 0; });
+                        var values = (d.categoryStats || []).map(function(x){ return x.value || 0; });
+                        echartsRecords.setOption({
+                            title: { text: '各品类库存数量/金额' },
+                            legend: { data: ['数量', '金额'] },
+                            xAxis: [{ type: 'category', boundaryGap: true, data: names }],
+                            yAxis: [{ type: 'value', name: '数量' },{ type: 'value', name: '金额' }],
+                            series: [ { name: '数量', type: 'bar', data: quantities }, { name: '金额', type: 'line', yAxisIndex: 1, data: values } ]
+                        }, true);
+                        var pieData = (d.categoryStats || []).map(function(it){ return { name: it.name, value: it.value || 0 }; });
+                        echartsPies.setOption({ title: { text: '各品类库存金额占比', left: 'center' }, legend: { orient: 'vertical', left: 'left' }, series: [{ type: 'pie', radius: '55%', center: ['50%','60%'], data: pieData }] }, true);
+                    } else { layer.msg('库存统计数据格式错误', {icon: 2, time: 2000}); }
+                },
+                error: function(xhr){ console.error('加载库存统计失败:', xhr && xhr.responseText); layer.msg('库存统计加载失败', {icon: 2, time: 2000}); }
+            });
+        }
+
+        // 提交筛选
+        form.on('submit(filter-submit)', function(d){
+            currentQuery = d.field || {};
+            layer.msg('筛选已应用，正在刷新数据…', {icon: 16, shade: 0.1, time: 600});
+            loadInventoryStats();
+            return false;
+        });
+
+        // 导出
+        $('#btnExport').on('click', function(){ downloadChart(echartsRecords, 'inventory-stats.png'); });
+        // 实时刷新按钮
+        $('#btnRefresh').on('click', function(){
+            layer.msg('正在刷新库存统计…', {icon: 16, shade: 0.1, time: 600});
+            loadInventoryStats();
+        });
+
+        // 首次加载
+        loadInventoryStats();
+    });
+</script>
+</body>
+</html>

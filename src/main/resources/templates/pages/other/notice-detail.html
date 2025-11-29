@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <title>公告详情</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <link rel="stylesheet" href="/static/lib/layui-v2.6.3/css/layui.css" media="all">
+  <link rel="stylesheet" href="/static/css/public.css" media="all">
+  <style>
+    .title{font-size:22px;font-weight:700;color:#333;margin-top:8px}
+    .time{font-size:12px;color:#999;margin-top:6px}
+    .content{margin-top:18px;white-space:pre-wrap;line-height:1.8;color:#444}
+  </style>
+</head>
+<body>
+<div class="layuimini-container">
+  <div class="layuimini-main" style="max-width:900px;margin:16px auto;">
+    <a class="layui-btn layui-btn-primary layui-btn-sm" href="/notice_list">返回列表</a>
+    <div class="title" id="title"></div>
+    <div class="time" id="time"></div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+<script src="/static/lib/layui-v2.6.3/layui.js"></script>
+<script>
+layui.use([], function(){
+  var $ = layui.$;
+  function getQuery(name){ var m=location.search.match(new RegExp('[?&]'+name+'=([^&]+)')); return m?decodeURIComponent(m[1]):''; }
+  var id = getQuery('id');
+  if(!id){ $('#title').text('未找到公告'); return; }
+  $.get('/notices', {id:id}, function(res){
+    var list = (res && res.data) || [];
+    var it = list[0] || {};
+    $('#title').text(it.title || '公告');
+    $('#time').text(it.time || '');
+    $('#content').text(it.content || '');
+  });
+});
+</script>
+</body>
+</html> 

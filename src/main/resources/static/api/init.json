@@ -1,0 +1,187 @@
+{
+  "homeInfo": {
+    "title": "首页",
+    "href": "/welcome"
+  },
+  "logoInfo": {
+    "title": "Zdfmj",
+    "image": "static/images/logo.svg",
+    "href": ""
+  },
+  "menuInfo": [
+    {
+      "title": "首页",
+      "href": "/welcome",
+      "icon": "fa fa-home",
+      "target": "_self",
+      "child": [
+        {
+          "title": "系统概览",
+          "href": "/welcome",
+          "icon": "fa fa-dashboard",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "title": "仓库管理",
+      "icon": "fa fa-warehouse",
+      "target": "_self",
+      "child": [
+        {
+          "title": "申请管理",
+          "icon": "fa fa-file-text",
+          "target": "_self",
+          "child": [
+            {
+              "title": "入库申请",
+              "href": "/application_in",
+              "icon": "fa fa-sign-in",
+              "target": "_self"
+            },
+            {
+              "title": "出库申请",
+              "href": "/application_out",
+              "icon": "fa fa-sign-out",
+              "target": "_self"
+            },
+            {
+              "title": "转移申请",
+              "href": "/application_transfer",
+              "icon": "fa fa-exchange",
+              "target": "_self"
+            }
+          ]
+        },
+        {
+          "title": "入库管理",
+          "icon": "fa fa-download",
+          "target": "_self",
+          "child": [
+            {
+              "title": "入库查询",
+              "href": "/table_in",
+              "icon": "fa fa-search",
+              "target": "_self"
+            },
+            {
+              "title": "入库统计",
+              "href": "/chart_in",
+              "icon": "fa fa-bar-chart",
+              "target": "_self"
+            }
+          ]
+        },
+        {
+          "title": "出库管理",
+          "icon": "fa fa-upload",
+          "target": "_self",
+          "child": [
+            {
+              "title": "出库查询",
+              "href": "/table_out",
+              "icon": "fa fa-search",
+              "target": "_self"
+            },
+            {
+              "title": "出库统计",
+              "href": "/chart_out",
+              "icon": "fa fa-pie-chart",
+              "target": "_self"
+            }
+          ]
+        },
+        {
+          "title": "库存管理",
+          "icon": "fa fa-cubes",
+          "target": "_self",
+          "child": [
+            {
+              "title": "库存查询",
+              "href": "/table_stock",
+              "icon": "fa fa-search",
+              "target": "_self"
+            },
+            {
+              "title": "库存统计",
+              "href": "/chart_stock",
+              "icon": "fa fa-line-chart",
+              "target": "_self"
+            }
+          ]
+        },
+        {
+          "title": "基础设置",
+          "icon": "fa fa-cog",
+          "target": "_self",
+          "child": [
+            {
+              "title": "材料分类",
+              "href": "/materialType_add",
+              "icon": "fa fa-tags",
+              "target": "_self"
+            },
+            {
+              "title": "仓库设置",
+              "href": "/depository_add",
+              "icon": "fa fa-building",
+              "target": "_self"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "个人工作台",
+      "icon": "fa fa-user",
+      "target": "_self",
+      "child": [
+        {
+          "title": "我的任务",
+          "href": "/my_task",
+          "icon": "fa fa-tasks",
+          "target": "_self"
+        },
+        {
+          "title": "我的申请",
+          "href": "/my_apply",
+          "icon": "fa fa-paper-plane",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "title": "系统管理",
+      "icon": "fa fa-cogs",
+      "target": "_self",
+      "child": [
+        {
+          "title": "人员管理",
+          "href": "/table_user",
+          "icon": "fa fa-users",
+          "target": "_self"
+        },
+        {
+          "title": "公告管理",
+          "href": "/notice_edit",
+          "icon": "fa fa-bullhorn",
+          "target": "_self"
+        }
+      ]
+    },
+    {
+      "title": "个人中心",
+      "icon": "fa fa-user-circle",
+      "href": "/account_look",
+      "target": "_self",
+      "child": [
+        {
+          "title": "个人信息",
+          "href": "/account_look",
+          "icon": "fa fa-id-card",
+          "target": "_self"
+        }
+      ]
+    }
+  ]
+}

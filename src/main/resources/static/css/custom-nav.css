@@ -1,0 +1,127 @@
+/**
+ * 自定义导航栏样式优化
+ * 让导航栏更美观、现代化
+ */
+
+/* 简约高端白色主题（导航/布局） */
+
+/* 头部导航栏：纯白 + 细边 + 微阴影 */
+.layui-layout-admin .layui-header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #eaeaec !important;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.03) !important;
+}
+
+/* Logo 区域：白底，细分割线，深灰字色 */
+.layuimini-logo {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  border-right: 1px solid #eaeaec !important;
+}
+
+/* 左侧菜单：浅灰白，细边，干净留白 */
+.layui-side.layui-bg-black {
+  background: #f8fafc !important;
+  border-right: 1px solid #eaeaec !important;
+  box-shadow: none !important;
+}
+
+.layuimini-menu-left > ul { background: transparent !important; }
+
+/* 一级菜单项：圆角小卡片感，深灰文字 */
+.layuimini-menu-left .layui-nav .layui-nav-item { 
+  margin: 4px 10px; border-radius: 8px; 
+}
+.layuimini-menu-left .layui-nav .layui-nav-item a {
+  color: #374151 !important; 
+  border-radius: 8px; 
+  transition: background-color .2s ease, color .2s ease, transform .1s ease;
+}
+.layuimini-menu-left .layui-nav .layui-nav-item:hover a {
+  background-color: #eef2f7 !important; 
+  color: #111827 !important;
+}
+
+/* 选中态：浅主色块（蓝灰），不刺眼 */
+.layui-layout-admin .layui-nav-tree .layui-this,
+.layui-layout-admin .layui-nav-tree .layui-this > a,
+.layui-layout-admin .layui-nav-tree .layui-nav-child dd.layui-this,
+.layui-layout-admin .layui-nav-tree .layui-nav-child dd.layui-this a {
+  background: #e6efff !important;
+  color: #0f172a !important;
+  box-shadow: inset 0 0 0 1px #c7d2fe;
+}
+
+/* 子菜单：白底卡片 + 细边 */
+.layuimini-menu-left .layui-nav .layui-nav-child {
+  background: #ffffff !important;
+  border: 1px solid #eaeaec !important;
+  border-radius: 8px; margin: 6px 0; box-shadow: none;
+}
+.layuimini-menu-left .layui-nav .layui-nav-child dd { margin: 2px 8px; border-radius: 6px; }
+.layuimini-menu-left .layui-nav .layui-nav-child a {
+  padding-left: 42px !important; color: #4b5563 !important; font-size: 13px;
+}
+.layuimini-menu-left .layui-nav .layui-nav-child a:hover { background: #f3f4f6 !important; color: #111827 !important; }
+
+/* 图标：中性色，轻微悬停变化 */
+.layuimini-menu-left .layui-nav .layui-nav-item a i {
+  margin-right: 10px; width: 18px; text-align: center; font-size: 16px; color: #9ca3af; transition: color .2s ease;
+}
+.layuimini-menu-left .layui-nav .layui-nav-item:hover a i { color: #6b7280; }
+.layuimini-menu-left .layui-nav .layui-this a i { color: #0f172a !important; }
+
+/* 头部工具图标：中灰，悬停浅灰底 */
+.layuimini-tool i { color: #6b7280 !important; font-size: 18px; }
+.layuimini-tool i:hover { background: #f3f4f6 !important; border-radius: 6px; }
+
+/* 头部右侧菜单 */
+.layui-header .layui-nav .layui-nav-item a { color: #374151 !important; }
+.layui-header .layui-nav .layui-nav-item a:hover { background: #f3f4f6 !important; }
+
+/* Tab 标签页：浅灰底 + 细边 */
+.layui-tab-title { background: #fafafa; border-bottom: 1px solid #eaeaec; }
+.layui-tab-title li:hover { background: #f3f4f6; }
+.layui-tab-title .layui-this { background: #e6efff !important; color: #0f172a !important; }
+
+/* 面包屑：白底卡片 + 细边 */
+.layui-breadcrumb { background: #ffffff; padding: 8px 14px; border-radius: 6px; border: 1px solid #eaeaec; box-shadow: none; }
+
+/* 滚动条：细小、淡灰 */
+.layuimini-menu-left::-webkit-scrollbar { width: 6px; }
+.layuimini-menu-left::-webkit-scrollbar-track { background: #f3f4f6; }
+.layuimini-menu-left::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+.layuimini-menu-left::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+/* 动画降噪：仅保留必要过渡，移除夸张缩放与渐变 */
+.layui-nav-tree .layui-nav-child { transition: height .2s ease; }
+.layuimini-menu-left .layui-nav .layui-nav-item a:active { transform: none; }
+.layuimini-side, .layui-header, .layui-body { transition: none !important; }
+
+/* 追加：更强覆盖规则与通用浅色背景 */
+
+/* 覆盖所有 .layui-bg-black 为浅灰白（谨慎使用） */
+.layui-bg-black { background: #f8fafc !important; }
+
+/* 头部容器可能带有 .header 类名，补充覆盖 */
+.layui-layout-admin .layui-header.header { background: #ffffff !important; border-bottom: 1px solid #eaeaec !important; box-shadow: 0 1px 8px rgba(0,0,0,0.03) !important; }
+
+/* 目录侧栏强制浅色化 */
+.layui-layout-admin .layui-side,
+.layui-side {
+  background: #f8fafc !important;
+  background-image: none !important;
+  border-right: 1px solid #e5e7eb !important;
+}
+
+/* 顶级菜单 a 的背景不使用渐变 */
+.layuimini-menu-left .layui-nav .layui-nav-item > a {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* 顶级菜单选中态去渐变，使用浅色块 */
+.layui-layout-admin .layui-nav-tree .layui-this > a {
+  background: #e6efff !important;
+  color: #0f172a !important;
+}

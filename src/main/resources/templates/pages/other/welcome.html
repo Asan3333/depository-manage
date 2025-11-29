@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Zdfmj - 企业仓库管理系统</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link rel="stylesheet" href="/static/lib/layui-v2.6.3/css/layui.css" media="all">
+    <link rel="stylesheet" href="/static/lib/font-awesome-4.7.0/css/font-awesome.min.css" media="all">
+    <link rel="stylesheet" href="/static/css/public.css" media="all">
+    <style>
+        /* ===== 企业级商务化设计 ===== */
+        .enterprise-dashboard {
+            background: #f5f7fa;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            color: #2c3e50;
+        }
+
+        .dashboard-wrapper {
+            padding: 24px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* ===== 页面头部 ===== */
+        .page-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 12px;
+            padding: 32px 40px;
+            margin-bottom: 32px;
+            box-shadow: 0 8px 32px rgba(30, 60, 114, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .page-title {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-subtitle {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 16px;
+            margin: 8px 0 0 0;
+            font-weight: 400;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== 数据概览区域 ===== */
+        .overview-section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-left: 12px;
+            border-left: 4px solid #3498db;
+            background: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .refresh-btn {
+            background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .refresh-btn:hover {
+            background: linear-gradient(135deg, #389e0d 0%, #52c41a 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(82, 196, 26, 0.3);
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 8px;
+        }
+
+        .overview-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e8ecf0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .overview-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .card-icon.blue { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-icon.green { background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%); }
+        .card-icon.orange { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .card-icon.purple { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+
+        .card-status {
+            background: #e8f5e8;
+            color: #52c41a;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .card-label {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #8c8c8c;
+            line-height: 1.4;
+        }
+
+        /* ===== 快捷操作区域 ===== */
+        .actions-section {
+            margin-bottom: 32px;
+        }
+
+        .actions-container {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e8ecf0;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .action-item {
+            background: #fafbfc;
+            border: 2px solid #f0f2f5;
+            border-radius: 10px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        .action-item:hover {
+            border-color: #3498db;
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(52, 152, 219, 0.15);
+            transform: translateY(-3px);
+        }
+        
+        .action-item:hover .action-icon {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        .action-icon {
+            width: 56px;
+            height: 56px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+            color: #666;
+            transition: all 0.3s ease;
+            border: 2px solid #e9ecef;
+        }
+        
+        .action-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 6px;
+        }
+
+        .action-description {
+            font-size: 13px;
+            color: #7f8c8d;
+            line-height: 1.4;
+        }
+
+        /* ===== 数据分析区域 ===== */
+        .analytics-section {
+            margin-bottom: 32px;
+        }
+
+        .analytics-container {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e8ecf0;
+        }
+
+        .chart-wrapper {
+            background: #fafbfc;
+            border-radius: 8px;
+            padding: 24px;
+            border: 1px solid #f0f2f5;
+        }
+        
+        /* ===== 底部信息区域 ===== */
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px;
+        }
+
+        .info-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e8ecf0;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .info-table tr {
+            border-bottom: 1px solid #f0f2f5;
+        }
+        
+        .info-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .info-table td {
+            padding: 14px 0;
+            vertical-align: top;
+        }
+
+        .info-table td:first-child {
+            font-weight: 600;
+            color: #2c3e50;
+            width: 120px;
+        }
+
+        .info-table td:last-child {
+            color: #666;
+        }
+
+        .version-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .developer-message {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 20px 24px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 20px;
+        }
+
+        .developer-message p {
+            margin: 0;
+            color: #555;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .developer-signature {
+            text-align: right;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e9ecef;
+            color: #999;
+            font-size: 13px;
+            font-style: italic;
+        }
+        
+        /* ===== 响应式设计 ===== */
+        @media (max-width: 768px) {
+            .dashboard-wrapper {
+                padding: 16px;
+            }
+
+            .page-header {
+                padding: 24px;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .actions-grid {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                gap: 16px;
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+        }
+        }
+
+        /* ===== 加载动画 ===== */
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .fade-in:nth-child(1) { animation-delay: 0.1s; }
+        .fade-in:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in:nth-child(3) { animation-delay: 0.3s; }
+        .fade-in:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 移除所有AI化元素 */
+        .no-ai-elements {
+            /* 确保没有过度的渐变、光效、3D效果 */
+        }
+    </style>
+</head>
+<body>
+<div class="enterprise-dashboard">
+    <div class="dashboard-wrapper">
+        <!-- 页面头部 -->
+        <div class="page-header">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 class="page-title">
+                        <i class="fa fa-building-o" style="margin-right: 12px;"></i>
+                        企业仓库管理系统
+                    </h1>
+                    <p class="page-subtitle">专业的企业级仓储物流管理平台</p>
+                                                    </div>
+                
+                                            </div>
+                                        </div>
+
+        <!-- 数据概览 -->
+        <div class="overview-section">
+            <h2 class="section-title">数据概览
+                <button class="refresh-btn" onclick="refreshData()">
+                    <i class="fa fa-refresh"></i> 刷新数据
+                </button>
+            </h2>
+            <div class="overview-grid">
+                <div class="overview-card fade-in">
+                    <div class="card-header">
+                        <div class="card-icon blue">
+                            <i class="fa fa-database"></i>
+                                                    </div>
+                        <div class="card-status">实时</div>
+                                                    </div>
+                    <div class="card-value" id="depository-count">4</div>
+                    <div class="card-label">仓库总数</div>
+                    <div class="card-description">哈尔滨中央、北区、东区、西区仓库</div>
+                                                </div>
+
+                <div class="overview-card fade-in">
+                    <div class="card-header">
+                        <div class="card-icon green">
+                            <i class="fa fa-rmb"></i>
+                                            </div>
+                        <div class="card-status">实时</div>
+                                        </div>
+                    <div class="card-value" id="total-value">¥10,683,865</div>
+                    <div class="card-label">库存总价值</div>
+                    <div class="card-description">43种材料的总价值统计</div>
+                                                    </div>
+
+                <div class="overview-card fade-in">
+                    <div class="card-header">
+                        <div class="card-icon orange">
+                            <i class="fa fa-list-alt"></i>
+                                                    </div>
+                        <div class="card-status">实时</div>
+                                                </div>
+                    <div class="card-value" id="today-records">3</div>
+                    <div class="card-label">操作记录</div>
+                    <div class="card-description">今日出入库操作记录数</div>
+                                            </div>
+
+                <div class="overview-card fade-in">
+                    <div class="card-header">
+                        <div class="card-icon purple">
+                            <i class="fa fa-exchange"></i>
+                                        </div>
+                        <div class="card-status">实时</div>
+                                                    </div>
+                    <div class="card-value" id="month-records">21</div>
+                    <div class="card-label">流水记录</div>
+                    <div class="card-description">本月仓库流水操作总数</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+        <!-- 快捷操作 -->
+        <div class="actions-section" th:if="${false}"></div>
+
+        <!-- 数据分析 -->
+        <div class="analytics-section">
+            <h2 class="section-title">
+                数据分析 
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="loadStockDistributionData()" style="background: #52c41a; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 12px;">
+                        <i class="fa fa-bar-chart"></i> 刷新图表
+                    </button>
+                    <button onclick="refreshData()" style="background: #1890ff; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 12px;">
+                        <i class="fa fa-refresh"></i> 刷新全部
+                    </button>
+                </div>
+            </h2>
+            <div class="analytics-container">
+                <div class="chart-wrapper">
+                    <div id="echarts-records" style="width: 100%; height: 400px;"></div>
+                </div>
+
+                    </div>
+                </div>
+
+        <!-- 系统信息 -->
+        <div class="info-section">
+            <div class="info-card">
+                <h2 class="section-title">系统信息</h2>
+                <table class="info-table">
+                            <tr>
+                                <td>项目名称</td>
+                        <td>企业仓库管理系统</td>
+                            </tr>
+                            <tr>
+                                <td>当前版本</td>
+                        <td><span class="version-tag">v3.0.0</span></td>
+                            </tr>
+                            <tr>
+                        <td>开发者</td>
+                                <td>XXX</td>
+                            </tr>
+                            <tr>
+                        <td>技术架构</td>
+                        <td>Spring Boot · MyBatis-Plus · MySQL · LayUI · ECharts · Druid · Logback</td>
+                            </tr>
+                            <tr>
+                        <td>系统特色</td>
+                        <td>企业级 • 专业化 • 高效能</td>
+                            </tr>
+                        </table>
+                </div>
+
+            <div class="info-card">
+                <h2 class="section-title">开发说明</h2>
+                <div class="developer-message">
+                    <p>
+                        本系统由哈尔滨石油学院计科5班XXX精心开发，
+                        专为现代企业仓储管理需求而设计。系统采用成熟稳定的技术架构，
+                        具备完善的权限管理、流程控制和数据统计功能，
+                        致力于提升企业仓储管理效率。
+                    </p>
+                    <div class="developer-signature">
+                        — 专业开发，用心服务
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/lib/layui-v2.6.3/layui.js" charset="utf-8"></script>
+<script src="/static/js/lay-config.js?v=1.0.4" charset="utf-8"></script>
+<script>
+            layui.use(['layer', 'miniTab', 'echarts'], function () {
+        var $ = layui.jquery,
+            layer = layui.layer,
+            miniTab = layui.miniTab,
+            echarts = layui.echarts;
+
+        miniTab.listen();
+
+            // 从数据库实时加载数据
+            loadRealTimeData();
+
+        // 页面跳转函数
+        window.openPage = function(url, title) {
+            console.log('openPage called with:', url, title);
+            try {
+                // 优先使用父窗口的miniTab
+                if (parent && parent.layui && parent.layui.miniTab && parent.layui.miniTab.openNewTab) {
+                    console.log('Using parent miniTab');
+                    parent.layui.miniTab.openNewTab({
+                        href: url,
+                        title: title,
+                        allowClose: true
+                    });
+                    // 给标签页添加快捷方式标记
+                    setTimeout(function() {
+                        var $tab = parent.$('.layuimini-tab .layui-tab-title li[lay-id="' + url + '"]');
+                        if ($tab.length > 0) {
+                            $tab.attr('data-from-shortcut', 'true');
+                        }
+                    }, 100);
+                    return;
+                }
+                
+                // 尝试使用当前窗口的miniTab
+                if (window.layui && window.layui.miniTab && window.layui.miniTab.openNewTab) {
+                    console.log('Using window miniTab');
+                    window.layui.miniTab.openNewTab({
+                        href: url,
+                        title: title,
+                        allowClose: true
+                    });
+                    // 给标签页添加快捷方式标记
+                    setTimeout(function() {
+                        var $tab = $('.layuimini-tab .layui-tab-title li[lay-id="' + url + '"]');
+                        if ($tab.length > 0) {
+                            $tab.attr('data-from-shortcut', 'true');
+                        }
+                    }, 100);
+                    return;
+                }
+                
+                // 如果是在iframe中，尝试直接操作父窗口
+                if (parent && parent !== window) {
+                    console.log('Trying parent window navigation');
+                    if (parent.layui && parent.layui.element) {
+                        // 创建新标签页
+                        var tabId = url;
+                        var $tabTitle = parent.$('.layuimini-tab .layui-tab-title');
+                        var $tabContent = parent.$('.layuimini-tab .layui-tab-content');
+                        
+                        // 检查标签页是否已存在
+                        var existingTab = parent.$('.layuimini-tab .layui-tab-title li[lay-id="' + tabId + '"]');
+                        if (existingTab.length > 0) {
+                            // 切换到已存在的标签页
+                            parent.layui.element.tabChange('layuiminiTab', tabId);
+                        } else {
+                            // 创建新标签页
+                            $tabTitle.append('<li lay-id="' + tabId + '" data-from-shortcut="true" class="layui-this">' + title + '<i class="layui-icon layui-tab-close">ဆ</i></li>');
+                            $tabContent.append('<div class="layui-tab-item layui-show"><iframe src="' + url + '" frameborder="0" class="layuimini-iframe"></iframe></div>');
+                            
+                            // 切换到新标签页
+                            parent.layui.element.tabChange('layuiminiTab', tabId);
+                        }
+                    } else {
+                        parent.location.href = url;
+                    }
+                    return;
+                }
+                
+                // 最后的备用方案
+                console.log('Using fallback navigation');
+                window.location.href = url;
+                
+            } catch (error) {
+                console.error('Error in openPage:', error);
+                // 最终备用方案
+                window.location.href = url;
+            }
+        };
+
+        // 返回首页函数
+        window.goHome = function() {
+            if (parent && parent.layui && parent.layui.element) {
+                // 切换到首页标签
+                parent.layui.element.tabChange('layuiminiTab', '/welcome');
+            }
+        };
+
+        // 关闭当前标签页函数
+        window.closeCurrentTab = function() {
+            if (parent && parent.layui && parent.layui.miniTab) {
+                // 关闭当前标签页
+                parent.layui.miniTab.deleteCurrentByIframe();
+            }
+        };
+
+        // 关闭其他标签页函数
+        window.closeOtherTabs = function() {
+            if (parent && parent.layui) {
+                // 获取所有标签页
+                var tabs = parent.$('.layuimini-tab .layui-tab-title li');
+                tabs.each(function() {
+                    var tabId = parent.$(this).attr('lay-id');
+                    // 不关闭首页标签
+                    if (tabId && tabId !== '/welcome' && tabId !== '') {
+                        if (parent.layui.miniTab && parent.layui.miniTab.delete) {
+                            parent.layui.miniTab.delete(tabId, false);
+                        }
+                    }
+                });
+                // 切换到首页
+                if (parent.layui.element) {
+                    parent.layui.element.tabChange('layuiminiTab', '/welcome');
+                }
+            }
+        };
+
+        // 图表自适应（移动到loadChartData函数中处理）
+        window.onresize = function(){
+            var echartsRecords = echarts.getInstanceByDom(document.getElementById('echarts-records'));
+            if (echartsRecords) {
+                echartsRecords.resize();
+            }
+        };
+
+        // 数字动画效果
+        function animateNumbers() {
+            $('.card-value').each(function() {
+                var $this = $(this);
+                var text = $this.text();
+                var target = parseInt(text.replace(/[^0-9]/g, ''));
+                if (target > 0) {
+                    var current = 0;
+                    var increment = target / 30;
+                    var timer = setInterval(function() {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        if (text.includes('¥')) {
+                            $this.text('¥' + Math.floor(current).toLocaleString());
+                        } else {
+                            $this.text(Math.floor(current));
+                        }
+                    }, 50);
+                }
+            });
+        }
+
+        // 页面加载完成后执行
+        setTimeout(animateNumbers, 800);
+        
+        // 为所有快捷操作添加点击事件监听器（备用方案）
+        $(document).ready(function() {
+            $('.action-item').on('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                var onclick = $(this).attr('onclick');
+                if (onclick) {
+                    console.log('Executing onclick:', onclick);
+                    try {
+                        // 解析onclick属性中的函数调用
+                        var match = onclick.match(/openPage\('([^']+)',\s*'([^']+)'\)/);
+                        if (match) {
+                            var url = match[1];
+                            var title = match[2];
+                            window.openPage(url, title);
+                        } else {
+                            // 直接执行onclick
+                            eval(onclick);
+                        }
+                    } catch (error) {
+                        console.error('Error executing onclick:', error);
+                        // 如果解析失败，尝试直接执行
+                        try {
+                            eval(onclick);
+                        } catch (e2) {
+                            console.error('Failed to execute onclick directly:', e2);
+                        }
+                    }
+                }
+            });
+        });
+        
+
+        
+                // 图表将通过API动态加载真实数据
+        
+
+        
+        // 加载实时数据
+        function loadRealTimeData() {
+            console.log('正在从数据库加载实时数据...');
+            
+            // 添加时间戳防止缓存
+            var timestamp = new Date().getTime();
+            
+            $.ajax({
+                url: '/api/chart/overview?t=' + timestamp,
+                type: 'GET',
+                dataType: 'json',
+                cache: false,
+                success: function(response) {
+                    console.log('API响应:', response);
+                    if (response.status === 200 && response.data) {
+                        var data = response.data;
+                        
+                        console.log('准备更新DOM元素...');
+                        console.log('仓库数量:', data.depositoryCount);
+                        console.log('库存总价值:', data.totalValue);
+                        console.log('今日记录:', data.todayRecords);
+                        console.log('本月记录:', data.monthRecords);
+                        
+                        // 更新概览卡片数据
+                        $('#depository-count').text(data.depositoryCount);
+                        $('#total-value').text('¥' + Number(data.totalValue).toLocaleString());
+                        $('#today-records').text(data.todayRecords);
+                        $('#month-records').text(data.monthRecords);
+                        
+                        console.log('DOM更新完成');
+                        console.log('当前仓库数量显示:', $('#depository-count').text());
+                        console.log('当前总价值显示:', $('#total-value').text());
+                        
+                        console.log('实时数据更新成功:', data);
+                        
+                        // 执行数字动画
+                        setTimeout(animateNumbers, 200);
+                    } else {
+                        console.error('数据格式错误:', response);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('加载实时数据失败:', error, xhr.responseText);
+                    layer.msg('加载数据失败，请检查后端服务', {icon: 2, time: 3000});
+                }
+            });
+            
+            // 同时加载库存分布数据
+            loadStockDistributionData();
+        }
+        
+        // 加载库存分布数据
+        function loadStockDistributionData() {
+            console.log('正在加载库存分布数据...');
+            
+            // 添加时间戳防止缓存
+            var timestamp = new Date().getTime();
+            
+            $.ajax({
+                url: '/api/chart/stock-distribution?t=' + timestamp,
+                type: 'GET',
+                dataType: 'json',
+                cache: false,
+                success: function(response) {
+                    console.log('库存分布API响应:', response);
+                    if (response.status === 200 && response.data) {
+                        console.log('库存分布数据详情:', response.data);
+                        updateChartsWithRealData(response.data);
+                        layer.msg('图表数据更新成功', {icon: 1, time: 1500});
+                    } else {
+                        console.error('库存分布数据格式错误:', response);
+                        layer.msg('图表数据格式错误', {icon: 2, time: 2000});
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('加载库存分布失败:', error, xhr.responseText);
+                    layer.msg('图表数据加载失败', {icon: 2, time: 2000});
+                }
+            });
+        }
+        
+        // 使用真实数据更新图表
+        function updateChartsWithRealData(stockData) {
+            console.log('开始更新图表，接收到的数据:', stockData);
+            
+            // 检查图表容器是否存在
+            var chartContainer = document.getElementById('echarts-records');
+            if (!chartContainer) {
+                console.error('图表容器 echarts-records 不存在！');
+                layer.msg('图表容器未找到', {icon: 2, time: 2000});
+                return;
+            }
+            
+            // 销毁现有图表实例
+            var echartsRecords = echarts.getInstanceByDom(chartContainer);
+            if (echartsRecords) {
+                echartsRecords.dispose();
+                console.log('已销毁旧的图表实例');
+            }
+            
+            // 重新初始化图表
+            echartsRecords = echarts.init(chartContainer);
+            
+            // 从API数据中提取仓库名称、价值和数量
+            var categories = [];
+            var values = [];
+            var quantities = [];
+            
+            console.log('处理库存分布数据...');
+            for (var i = 0; i < stockData.length; i++) {
+                var item = stockData[i];
+                console.log('处理仓库数据:', item);
+                
+                categories.push(item.name || '未知仓库');
+                values.push(item.value || 0);
+                quantities.push(item.quantity || 0);
+            }
+            
+            console.log('图表数据准备完成:');
+            console.log('仓库名称:', categories);
+            console.log('库存价值:', values);
+            console.log('材料数量:', quantities);
+            
+        var optionRecords = {
+            tooltip: {
+                    trigger: 'axis',
+                    backgroundColor: '#ffffff',
+                    borderColor: '#e8ecf0',
+                    borderWidth: 1,
+                    textStyle: { color: '#333' },
+                    extraCssText: 'box-shadow: 0 4px 12px rgba(0,0,0,0.1);'
+            },
+            legend: {
+                    data: ['库存价值', '材料数量'],
+                    textStyle: { color: '#666', fontSize: 14 },
+                    top: 15
+            },
+            grid: {
+                    left: '3%', right: '4%', bottom: '8%', top: '18%',
+                containLabel: true
+            },
+            xAxis: {
+                type: 'category',
+                    data: categories,
+                    axisLine: { lineStyle: { color: '#d9d9d9' } },
+                    axisLabel: { color: '#666', fontSize: 12 }
+                },
+                yAxis: [
+                    {
+                        type: 'value',
+                        name: '价值(万元)',
+                        axisLine: { show: false },
+                        axisTick: { show: false },
+                        axisLabel: { 
+                            color: '#666', 
+                            fontSize: 12,
+                            formatter: function(value) {
+                                return (value / 10000).toFixed(0);
+                            }
+                        },
+                        splitLine: {
+                            lineStyle: { color: '#f0f0f0', type: 'dashed' }
+                        }
+                    },
+                    {
+                        type: 'value',
+                        name: '数量(件)',
+                        axisLine: { show: false },
+                        axisTick: { show: false },
+                        axisLabel: { color: '#666', fontSize: 12 },
+                        splitLine: { show: false }
+                    }
+                ],
+                series: [
+                    {
+                        name: '库存价值',
+                        type: 'bar',
+                        data: values,
+                        itemStyle: {
+                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                {offset: 0, color: '#1890ff'},
+                                {offset: 1, color: '#69c0ff'}
+                            ])
+                        }
+                    },
+                    {
+                        name: '材料数量',
+                        type: 'line',
+                        yAxisIndex: 1,
+                        data: quantities,
+                        lineStyle: { color: '#52c41a', width: 3 },
+                        symbol: 'circle',
+                        symbolSize: 6
+                    }
+                ]
+            };
+            
+        echartsRecords.setOption(optionRecords);
+        console.log('图表设置完成，图表已更新！');
+        layer.msg('库存分布图表已更新', {icon: 1, time: 1500});
+        }
+        
+        // 刷新数据函数
+        window.refreshData = function() {
+            console.log('手动刷新实时数据库数据...');
+            layer.msg('正在刷新实时数据...', {icon: 16, time: 1000});
+            
+            // 强制清除可能的缓存
+            $.ajaxSetup({ cache: false });
+            
+            // 清除浏览器缓存
+            if ('caches' in window) {
+                caches.keys().then(function(names) {
+                    names.forEach(function(name) {
+                        caches.delete(name);
+                    });
+                });
+            }
+            
+            // 添加时间戳防止缓存
+            var timestamp = new Date().getTime();
+            
+            // 刷新概览数据
+            $.ajax({
+                url: '/api/chart/overview?t=' + timestamp,
+                type: 'GET',
+                dataType: 'json',
+                cache: false,
+                success: function(response) {
+                    console.log('手动刷新API响应:', response);
+                    if (response.status === 200 && response.data) {
+                        var data = response.data;
+                        
+                        console.log('手动刷新 - 准备更新DOM元素...');
+                        console.log('仓库数量:', data.depositoryCount);
+                        console.log('库存总价值:', data.totalValue);
+                        
+                        // 强制更新概览卡片数据
+                        $('#depository-count').html(data.depositoryCount);
+                        $('#total-value').html('¥' + Number(data.totalValue).toLocaleString());
+                        $('#today-records').html(data.todayRecords);
+                        $('#month-records').html(data.monthRecords);
+                        
+                        console.log('手动刷新DOM更新完成');
+                        console.log('当前仓库数量显示:', $('#depository-count').text());
+                        console.log('当前总价值显示:', $('#total-value').text());
+                        
+                        // 执行数字动画
+                        setTimeout(animateNumbers, 200);
+                        
+                        // 刷新成功后再刷新图表
+                        loadStockDistributionData();
+                        
+                        layer.msg('数据刷新成功！', {icon: 1, time: 2000});
+                    } else {
+                        console.error('手动刷新数据格式错误:', response);
+                        layer.msg('数据格式错误', {icon: 2, time: 2000});
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('手动刷新加载实时数据失败:', error, xhr.responseText);
+                    layer.msg('刷新失败，请检查网络连接', {icon: 2, time: 3000});
+                }
+            });
+        };
+    });
+</script>
+</body>
+</html>

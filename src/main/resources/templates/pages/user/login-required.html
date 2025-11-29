@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>需要登录</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/static/lib/layui-v2.6.3/css/layui.css" media="all">
+    <link rel="stylesheet" href="/static/lib/font-awesome-4.7.0/css/font-awesome.min.css" media="all">
+    <style>
+        .login-required-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .login-card {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 90%;
+        }
+        .login-icon {
+            font-size: 60px;
+            color: #1aa094;
+            margin-bottom: 20px;
+        }
+        .login-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .login-message {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .login-btn {
+            background: #1aa094;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .login-btn:hover {
+            background: #197971;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-required-container">
+        <div class="login-card">
+            <div class="login-icon">
+                <i class="fa fa-user-circle"></i>
+            </div>
+            <div class="login-title">需要登录</div>
+            <div class="login-message">
+                您需要先登录才能访问此页面。<br>
+                请点击下方按钮进行登录。
+            </div>
+            <button class="login-btn" onclick="window.location.href='/login'">
+                <i class="fa fa-sign-in"></i> 立即登录
+            </button>
+        </div>
+    </div>
+</body>
+</html> 

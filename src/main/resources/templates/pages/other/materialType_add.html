@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>材料分类</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link rel="stylesheet" href="/static/lib/layui-v2.6.3/css/layui.css" media="all">
+    <link rel="stylesheet" href="/static/css/public.css" media="all">
+    <style>
+        .toolbar{margin-bottom:10px; display:flex; gap:8px}
+    </style>
+</head>
+<body>
+<div class="layuimini-container">
+    <div class="layuimini-main">
+        <fieldset class="table-search-fieldset">
+            <legend>材料分类管理</legend>
+            <div class="layui-fluid">
+                <div class="layui-card">
+                    <div class="layui-card-body">
+                        <div class="toolbar">
+                            <button class="layui-btn" id="btnAdd">新增</button>
+                            <button class="layui-btn layui-btn-normal" id="btnRefresh">刷新</button>
+                        </div>
+                        <table id="typeTable" lay-filter="typeTable"></table>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+</div>
+
+<script src="/static/lib/layui-v2.6.3/layui.js" charset="utf-8"></script>
+<script type="text/html" id="opBar">
+    <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+    <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+<script th:inline="none">
+layui.use(['table','layer','form'], function(){
+    var table = layui.table, layer=layui.layer, $=layui.$;
+
+    var TABLE_ID = 'typeTableReloadId';
+    var hasRendered = false; // Layui 2.6 无 getRender，使用本地状态位
+
+    function loadList(callback){
+        $.ajax({
+            url: '/materialType',
+            type: 'GET',
+            data: { _ts: Date.now() },
+            success: function(res){
+                var ok = res && res.status === 200;
+                var list = ok && Array.isArray(res.data) ? res.data : [];
+                if(!ok){ layer.msg('加载失败', {icon:2}); }
+                (callback||function(){ })(list);
+            },
+            error: function(xhr){
+                layer.msg('刷新失败（'+ xhr.status +'）', {icon: 2});
+                (callback||function(){ })([]);
+            }
+        });
+    }
+
+    function renderTable(){
+        loadList(function(list){
+            if(hasRendered){
+                table.reload(TABLE_ID, { data: list });
+            }else{
+                table.render({
+                    elem:'#typeTable', height: 'full-200', page: true,
+                    limit: 10,
+                    id: TABLE_ID,
+                    data: list,
+                    cols:[[ {field:'id', title:'ID', width:80}, {field:'tname', title:'分类名称'}, {field:'introduce', title:'分类介绍'}, {title:'操作', width:160, toolbar:'#opBar'} ]]
+                });
+                hasRendered = true;
+            }
+        });
+    }
+    renderTable();
+
+    $('#btnRefresh').on('click', function(){
+        // 重置到第一页后刷新
+        if(hasRendered){ table.reload(TABLE_ID, {page:{curr:1}}); }
+        renderTable();
+    });
+
+    function openForm(title, data){
+        var content = '<div style="padding:16px 20px 0 20px;">' +
+            '<div class="layui-form" lay-filter="typeForm">' +
+            '<div class="layui-form-item"><label class="layui-form-label">名称</label><div class="layui-input-block"><input type="text" name="tname" required lay-verify="required" placeholder="请输入名称" autocomplete="off" class="layui-input"></div></div>' +
+            '<div class="layui-form-item"><label class="layui-form-label">介绍</label><div class="layui-input-block"><input type="text" name="introduce" placeholder="请输入介绍" autocomplete="off" class="layui-input"></div></div>' +
+            '</div></div>';
+        layer.open({type:1, title:title, area:['480px','260px'], content:content, btn:['保存','取消'], success:function(){ if(data){ layui.form.val('typeForm', data); }}, yes:function(idx){
+            var formData = layui.form.val('typeForm');
+            if(data && data.id){ formData.id = data.id; $.ajax({url:'/materialType', type:'PUT', contentType:'application/json', data:JSON.stringify(formData), success:function(){ layer.close(idx); renderTable(); }, error:function(){ layer.msg('保存失败', {icon:2}); }}); }
+            else { $.ajax({url:'/materialType', type:'POST', contentType:'application/json', data:JSON.stringify(formData), success:function(){ layer.close(idx); renderTable(); }, error:function(){ layer.msg('新增失败', {icon:2}); }}); }
+        }});
+    }
+
+    $('#btnAdd').on('click', function(){ openForm('新增分类'); });
+
+    table.on('tool(typeTable)', function(obj){
+        var data = obj.data; var event = obj.event;
+        if(event === 'edit'){ openForm('编辑分类', data); }
+        if(event === 'del'){
+            layer.confirm('确认删除该分类吗？', function(idx){
+                $.ajax({url:'/materialType?id='+ data.id, type:'DELETE', success:function(){ layer.close(idx); renderTable(); }, error:function(){ layer.msg('删除失败', {icon:2}); }});
+            });
+        }
+    });
+});
+</script>
+</body>
+</html>

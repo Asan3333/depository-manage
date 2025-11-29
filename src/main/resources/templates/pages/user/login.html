@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Zdfmj - 登录</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta http-equiv="Access-Control-Allow-Origin" content="*">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/lib/layui-v2.6.3/css/layui.css" media="all">
+    <link rel="stylesheet" href="/static/css/public.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!--[if lt IE 9]>
+    <script src="https://cdn.staticfile.org/html5shiv/r29/html5.min.js"></script>
+    <script src="https://cdn.staticfile.org/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: linear-gradient(135deg, #e6fffb 0%, #ccfbf1 100%); position: relative; }
+        /* 恢复动态背景粒子效果 */
+        .particles-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 1; }
+        .particle { position: absolute; background: rgba(6,182,212,0.45); border-radius: 50%; animation: float 6s ease-in-out infinite; box-shadow: 0 0 12px rgba(6,182,212,0.35); }
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-40px) rotate(180deg); } }
+ 
+        /* 主容器 */
+        .login-container { position: relative; width: 100%; height: 100vh; display: flex; justify-content: center; align-items: center; z-index: 2; }
+ 
+        /* 登录卡片 */
+        .login-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 40px; width: 420px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); animation: slideIn 0.8s ease-out; }
+ 
+        @keyframes slideIn { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+ 
+        /* 标题区域 */
+        .login-header { text-align: center; margin-bottom: 30px; }
+        .login-title { color: #0f172a; font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+        .login-subtitle { color: #475569; font-size: 14px; font-weight: 400; }
+ 
+        /* 表单样式 */
+        .modern-form { width: 100%; }
+        .form-group { position: relative; margin-bottom: 25px; }
+        .form-input { width: 100%; padding: 15px 20px 15px 50px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; color: #0f172a; font-size: 16px; transition: all 0.2s ease; }
+        .form-input:focus { outline: none; border-color: #06b6d4; box-shadow: 0 0 0 3px rgba(6,182,212,0.15); }
+        .form-input::placeholder { color: #9ca3af; }
+        .form-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 18px; z-index: 3; }
+ 
+        /* 验证码样式 */
+        .captcha-group { display: flex; gap: 10px; align-items: center; }
+        .captcha-input { flex: 1; }
+        .captcha-image { width: 120px; height: 50px; border-radius: 8px; cursor: pointer; transition: transform 0.2s ease; border: 1px solid #e5e7eb; }
+        .captcha-image:hover { transform: scale(1.05); }
+ 
+        /* 记住密码 */
+        .remember-me { display: flex; align-items: center; margin-bottom: 25px; }
+        .remember-me input[type="checkbox"] { margin-right: 8px; }
+        .remember-me label { color: #334155; font-size: 14px; cursor: pointer; }
+ 
+        /* 按钮样式 */
+        .login-btn { width: 100%; padding: 15px; background: #06b6d4; border: none; border-radius: 10px; color: #ffffff; font-size: 16px; font-weight: 600; cursor: pointer; transition: box-shadow 0.2s ease, transform 0.1s ease; margin-bottom: 15px; }
+        .login-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(6,182,212,0.25); }
+        .register-btn { width: 100%; padding: 15px; background: transparent; border: 1px solid #d1d5db; border-radius: 10px; color: #334155; font-size: 16px; font-weight: 500; cursor: pointer; transition: all 0.2s ease; text-decoration: none; display: block; text-align: center; }
+        .register-btn:hover { background: #f1f5f9; border-color: #cbd5e1; color: #0f172a; text-decoration: none; }
+ 
+        /* 响应式设计 */
+        @media (max-width: 480px) {
+            .login-card { width: 90%; padding: 30px 20px; }
+            .login-title { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+<!-- 粒子背景 -->
+<div class="particles-container" id="particles"></div>
+ 
+<!-- 登录容器 -->
+<div class="login-container">
+    <div class="login-card">
+        <!-- 登录标题 -->
+        <div class="login-header">
+            <h1 class="login-title">
+                <i class="fas fa-warehouse"></i>
+                Zdfmj
+            </h1>
+            <p class="login-subtitle">现代化仓储管理解决方案</p>
+        </div>
+ 
+        <!-- 登录表单 -->
+        <form class="layui-form modern-form" action="">
+            <!-- 账号输入 -->
+            <div class="form-group">
+                <i class="fas fa-user form-icon"></i>
+                <input type="text" name="principal" lay-verify="required|account"
+                       placeholder="请输入手机号" autocomplete="off" class="form-input">
+            </div>
+ 
+            <!-- 密码输入 -->
+            <div class="form-group">
+                <i class="fas fa-lock form-icon"></i>
+                <input type="password" name="credentials" lay-verify="required|password"
+                       placeholder="请输入密码" autocomplete="off" class="form-input">
+            </div>
+ 
+            <!-- 验证码输入 -->
+            <div class="form-group">
+                <div class="captcha-group">
+                    <div class="captcha-input">
+                        <i class="fas fa-shield-alt form-icon"></i>
+                        <input type="text" name="captcha" lay-verify="required|captcha"
+                               placeholder="验证码" autocomplete="off" class="form-input">
+                    </div>
+                    <img id="captchaPic" src="/captcha" title="点击刷新验证码" class="captcha-image">
+                </div>
+            </div>
+ 
+            <!-- 记住密码 -->
+            <div class="remember-me">
+                <input type="checkbox" name="rememberMe" value="true" id="rememberMe">
+                <label for="rememberMe">记住登录状态</label>
+            </div>
+ 
+            <!-- 登录按钮 -->
+            <button type="submit" class="login-btn" lay-submit lay-filter="login">
+                <i class="fas fa-sign-in-alt"></i>
+                立即登录
+            </button>
+ 
+            <!-- 注册链接 -->
+            <a href="/register" class="register-btn">
+                <i class="fas fa-user-plus"></i>
+                创建新账户
+            </a>
+        </form>
+    </div>
+</div>
+<script  src="static/lib/jquery-3.4.1/jquery-3.4.1.min.js" charset="utf-8"></script>
+<script  src="static/lib/layui-v2.6.3/layui.js" charset="utf-8"></script>
+<script  src="static/js/cookie.js" charset="utf-8"></script>
+<script>
+    layui.use(['layer','form'], function () {
+        var form = layui.form,
+            layer = layui.layer;
+ 
+        // 登录过期的时候，跳出ifram框架
+        if (top.location != self.location) top.location = self.location;
+ 
+        // 页面加载完成后初始化
+        $(document).ready(function(){
+            // 创建动态粒子背景
+            createParticles();
+            // 页面加载时初始化验证码
+            refreshCaptcha();
+ 
+            // 添加输入框焦点效果
+            addInputEffects();
+        });
+ 
+        // 创建动态粒子背景
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 8 + 4; // 4px - 12px
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+ 
+        // 添加输入框交互效果
+        function addInputEffects() {
+            $('.form-input').on('focus', function() {
+                $(this).parent().addClass('focused');
+            }).on('blur', function() {
+                if ($(this).val() === '') {
+                    $(this).parent().removeClass('focused');
+                }
+            });
+        }
+ 
+        // 刷新验证码
+        function refreshCaptcha() {
+            $('#captchaPic').attr('src', '/captcha?t=' + new Date().getTime());
+        }
+ 
+        // 点击验证码图片刷新
+        $('#captchaPic').click(function() {
+            refreshCaptcha();
+        });
+ 
+        // 进行登录操作
+        form.on('submit(login)', function (data) {
+            data = data.field;
+ 
+            // 表单验证
+            if (data.principal === '') { showMessage('请输入手机号', 'error'); return false; }
+            if (data.credentials === '') { showMessage('请输入密码', 'error'); return false; }
+            if (data.captcha === '') { showMessage('请输入验证码', 'error'); return false; }
+ 
+            // 自动识别登录类型
+            const phoneRegex = /^1[3-9]\d{9}$/;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+ 
+            if (phoneRegex.test(data.principal)) { data.loginType = "phone"; }
+            else if (emailRegex.test(data.principal)) { data.loginType = "email"; }
+            else { showMessage('请输入正确的手机号格式', 'error'); return false; }
+ 
+            // 添加登录按钮加载效果
+            const loginBtn = $('.login-btn');
+            const originalText = loginBtn.html();
+            loginBtn.html('<i class="fas fa-spinner fa-spin"></i> 登录中...').prop('disabled', true);
+ 
+            $.ajax({
+                url: "/login",
+                type: 'post',
+                dataType: 'json',
+                contentType: "application/json;charset=utf-8",
+                data: JSON.stringify(data),
+                beforeSend: function () {
+                    this.layerIndex = layer.load(2, { shade: [0.3, '#000'], content: '正在验证登录信息...' });
+                },
+                success: function(response) {
+                    layer.close(this.layerIndex);
+ 
+                    if (response.status !== 200) {
+                        showMessage(response.statusInfo.message, 'error');
+                        refreshCaptcha();
+                        $('input[name="captcha"]').val('');
+                    } else {
+                        showMessage("登录成功，正在跳转...", 'success');
+                        setTimeout(function() {
+                            cookieUtil.createCookie("token", response.data);
+                            window.location = '/index';
+                        }, 1500);
+                    }
+                },
+                error: function() { layer.close(this.layerIndex); showMessage('网络连接失败，请检查网络后重试', 'error'); },
+                complete: function () { loginBtn.html(originalText).prop('disabled', false); }
+            });
+            return false;
+        });
+ 
+        // 现代化消息提示
+        function showMessage(message, type) {
+            const icon = type === 'success' ? 1 : type === 'error' ? 2 : 0;
+            layer.msg(message, { icon: icon, time: 2000, anim: 6 });
+        }
+    });
+</script>
+</body>
+</html>
